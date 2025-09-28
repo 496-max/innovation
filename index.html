@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshop on Innovation and Intellectual Property | Oman College of Health Sciences</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+            text-align: justify;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            font-family: 'Times New Roman', Times, serif;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section with Animation */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 140px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveGrid 20s linear infinite;
+        }
+
+        @keyframes moveGrid {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-family: 'Times New Roman', Times, serif;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.5rem;
+            font-family: 'Times New Roman', Times, serif;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        /* Countdown Timer */
+        .countdown-container {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 3rem auto;
+            max-width: 600px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .countdown-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .countdown-item {
+            text-align: center;
+        }
+
+        .countdown-value {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 10px;
+            padding: 15px 20px;
+            font-size: 2.5rem;
+            font-weight: bold;
+            min-width: 80px;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .countdown-value:hover {
+            transform: scale(1.1);
+            background: rgba(255,255,255,0.3);
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Info Cards with Hover Effects */
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: -50px auto 3rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .info-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            font-family: 'Times New Roman', Times, serif;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .info-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .info-card h3 {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .info-card a:hover {
+            color: #667eea;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-family: 'Times New Roman', Times, serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        /* Objectives with Icons */
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .objective-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border-left: 4px solid;
+            border-image: linear-gradient(135deg, #667eea 0%, #764ba2 100%) 1;
+            text-align: justify;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .objective-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        .objective-item h4 {
+            color: #764ba2;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Schedule Table Modern Style */
+        .schedule-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 80px 0;
+        }
+
+        .schedule-table {
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .schedule-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .schedule-table td {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+            transition: background 0.3s ease;
+        }
+
+        .schedule-table tr:hover td {
+            background: #f8f9fa;
+        }
+
+        .time-slot {
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.1rem;
+            white-space: nowrap;
+        }
+
+        .activity {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .speaker {
+            color: #666;
+            font-style: italic;
+        }
+
+        .activity-details {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        /* Location Section */
+        .location-section {
+            background: white;
+            padding: 80px 0;
+        }
+
+        .location-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .location-info {
+            padding: 2rem;
+            font-family: 'Times New Roman', Times, serif;
+            text-align: justify;
+        }
+
+        .location-info h3 {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+        }
+
+        .location-details {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid;
+            border-image: linear-gradient(135deg, #667eea 0%, #764ba2 100%) 1;
+        }
+
+        .location-details p {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .location-details a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .location-details a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .location-map {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            height: 400px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+
+        .location-map a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: moveGrid 15s linear infinite;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            font-family: 'Times New Roman', Times, serif;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #764ba2;
+            padding: 15px 50px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            background: #f8f9fa;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            position: absolute;
+            right: 20px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: #333;
+            margin: 3px 0;
+            transition: 0.3s;
+            border-radius: 3px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .countdown {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+            
+            .countdown-value {
+                font-size: 1.8rem;
+                min-width: 60px;
+            }
+            
+            .info-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .location-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .schedule-table {
+                font-size: 0.9rem;
+            }
+            
+            .schedule-table th,
+            .schedule-table td {
+                padding: 1rem;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            text-align: justify;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .workshop-content {
+            text-align: justify;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .workshop-content h3 {
+            color: #764ba2;
+            margin: 2rem 0 1rem 0;
+            font-size: 1.5rem;
+        }
+
+        .workshop-content ul {
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+
+        .workshop-content li {
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav container">
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#objectives">Objectives</a></li>
+                <li><a href="#schedule">Schedule</a></li>
+                <li><a href="#location">Location</a></li>
+                <li><a href="#register">Register</a></li>
+            </ul>
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Workshop on Innovation and Intellectual Property</h1>
+                <p class="subtitle">Accelerating Healthcare Innovation Through Systematic Problem-Solving</p>
+                
+                <!-- Countdown Timer -->
+                <div class="countdown-container">
+                    <div class="countdown-title">Workshop Starts In</div>
+                    <div class="countdown" id="countdown">
+                        <div class="countdown-item">
+                            <span class="countdown-value" id="days">00</span>
+                            <span class="countdown-label">Days</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-value" id="hours">00</span>
+                            <span class="countdown-label">Hours</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-value" id="minutes">00</span>
+                            <span class="countdown-label">Minutes</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-value" id="seconds">00</span>
+                            <span class="countdown-label">Seconds</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Cards -->
+    <div class="container">
+        <div class="info-cards">
+            <div class="info-card">
+                <div class="icon">📅</div>
+                <h3>Date</h3>
+                <p>October 19-20, 2025</p>
+            </div>
+            <div class="info-card">
+                <div class="icon">⏰</div>
+                <h3>Time</h3>
+                <p>8:00 AM - 4:00 PM</p>
+            </div>
+            <div class="info-card">
+                <div class="icon">🕌</div>
+                <h3>Venue</h3>
+                <p><a href="https://maps.app.goo.gl/BdTgGYwDRyUNurRL9" target="_blank" style="color: inherit; text-decoration: none;">Lecture Hall of<br>Sultan Qaboos Grand Mosque</a></p>
+            </div>
+            <div class="info-card">
+                <div class="icon">🏥</div>
+                <h3>Organizer</h3>
+                <p>Oman College of Health Sciences<br>Innovation & IP Committee</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About the Workshop</h2>
+            <div class="fade-in workshop-content">
+                <p>The Sultanate of Oman is placing growing emphasis on innovation and intellectual property, recognizing their pivotal role in driving economic growth, fostering creativity, and strengthening competitiveness. In light of rapid technological advancements and global knowledge exchange, the need for structured, collaborative, and institutional approaches has become increasingly essential.</p>
+                
+                <p>In this context, the Oman College of Health Science — Represented by Innovation & Intellectual Property Committee — is organizing the conference "Workshop on Innovation and Intellectual Property". The Innovation Workshop represents a comprehensive, hands-on learning experience designed to accelerate healthcare innovation through systematic problem identification, rapid ideation, and the development of actionable solutions.</p>
+                
+                <p>This intensive two-day program brings together diverse healthcare stakeholders including clinicians, administrators, and technology professionals to collaboratively address critical challenges within the healthcare and academic sectors.</p>
+                
+                <p>The workshop employs evidence based methodologies, combining theoretical frameworks with practical application through interactive sessions, design thinking sprints, and prototype development.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Objectives Section -->
+    <section id="objectives" class="section" style="background: #f8f9fa;">
+        <div class="container">
+            <h2 class="section-title">Workshop Objectives</h2>
+            <div class="objectives-grid">
+                <div class="objective-item fade-in">
+                    <h4>🚀 Healthcare Innovation Literacy Enhancement</h4>
+                    <p>Build comprehensive understanding of healthcare innovation principles, fostering a culture that encourages systematic problem-solving and creative thinking in clinical environments.</p>
+                </div>
+                <div class="objective-item fade-in">
+                    <h4>🔍 Systematic Problem Identification and Analysis</h4>
+                    <p>Develop advanced skills to identify, analyze, and prioritize healthcare challenges using evidence-based methodologies and proven analytical frameworks.</p>
+                </div>
+                <div class="objective-item fade-in">
+                    <h4>💻 Digital Transformation Competency</h4>
+                    <p>Master digital tools and technologies for healthcare innovation, including AI applications, telemedicine platforms, and data analytics for improved patient outcomes.</p>
+                </div>
+                <div class="objective-item fade-in">
+                    <h4>🎨 Design Thinking Methodology Application</h4>
+                    <p>Apply human-centered design thinking principles to create innovative, user-focused healthcare solutions that address real-world challenges effectively.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section id="schedule" class="schedule-section">
+        <div class="container">
+            <h2 class="section-title">Workshop Schedule</h2>
+            
+            <!-- Day 1 -->
+            <h3 style="text-align: center; margin: 2rem 0; color: #764ba2;">Day 1 - October 19, 2025</h3>
+            <table class="schedule-table fade-in">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Activity</th>
+                        <th>Speaker/Facilitator</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="time-slot">08:00 - 08:30</td>
+                        <td class="activity">
+                            <div class="activity">Registration & Networking</div>
+                        </td>
+                        <td class="speaker">Organisers</td>
+                    </tr>
+                    <tr>
+                        <td class="time-slot">08:30 - 08:45</td>
+                        <td class="activity">Welcome & Keynote</td>
+                        <td class="speaker">Guest Speaker</td>
+                    </tr>
+                    <tr>
+                        <td class="time-slot">08:45 - 09:15</td>
+                        <td class="activity">
+                            <div class="activity">Introduction to Healthcare Innovation</div>
+                            <div class="activity-details">Definitions, Types (product, process), Context (individual, institute), Levels (upgrade...), Examples</div>
+                        </td>
+                        <td class="speaker">Dr. Said Al Rawahi</td>
+                    </tr>
+                    <tr>
+                        <td class="time-slot">09:15 - 10:00</td>
+                        <td class="activity">
+                            <div class="activity">Problem Discovery</div>
+                            <div class="activity-details">What, how, evidence, examples (correct and wrong problems)</div>
+                        </td>
+                        <td class="speaker">Dr. Muna Al Alawi</td>
+                    </tr>
+                    <tr>
+                        <td class="time-slot">10:00 - 10:15</td>
+                        <td class="activity">☕ Coffee Break</td>
+                        <td class="speaker">-</td>
+                    </tr>
+                    <tr>
+                        <td class="time-slot">10:15 - 10:30</td>
+                        <td class="activity">Digital Tools and Digitalization for Health Innovation</td>
+                        <td class="speaker">Dr. Said Al Rawahi</td>
+                    </tr>
+                    <tr>
+                        <td class="time-slot">10:30 - 11:00</td>
+                        <td class="activity">
+                            <div class="activity">Design Thinking Sprint</div>
+                            <div class="activity-details">How and types and examples (correct and wrong problems)</div>
+                        </td>
+                        <td class="speaker">Dr. Esam Al Lawatiya</td>
+                    </tr>
+                    <tr>
+                        <td class="time-slot">11:00 - 13:00</td>
+                        <td class="activity">
+                            <div class="activity">🛠️ Hands on Practice: "Pain Point Mapping"</div>
+                            <div class="activity-details">
+                                • Groups: Mixed teams (clinicians, admins, tech, patients)<br>
+                                • Method: Brainstorm top healthcare challenges (clinical, operational, tech)<br>
+                                • Vote on top 3 problems to solve (dot voting)<br>
+                                • Output: Clearly defined problem statements<br>
+                                • Method: Rapid Ideation & Prototyping<br>
+                                • Step 1: Empathy interviews (role-play as patients/providers)<br>
+                                • Step 2: "Crazy 8s" – Sketch 8 solutions in 8 minutes<br>
+                                • Step 3: Build a low-fi prototype (paper sketch, digital wireframe, process flowchart)
+                            </div>
+                        </td>
+                        <td class="speaker">Innovation Team</td>
+                    </tr>
+                    <tr>
+                        <td class="time-slot">13:00 - 13:40</td>
+                        <td class="activity">🍽️ Praying, Lunch & Networking</td>
+                        <td class="speaker">-</td>
+                    </tr>
+                    <tr>
+                        <td class="time-slot">13:40 - 14:00</td>
+                        <td class="activity">Business Modelling and Financial Plan</td>
+                        <td class="speaker">Dr. Esam Al Lawatiya</td>
+                    </tr>
+                    <tr>
+                        <td class="time-slot">14:00 - 14:15</td>
+                        <td class="activity">Implementation Planning</td>
+                        <td class="speaker">Dr. Muna Al Alawi</td>
+                    </tr>
+                    <tr>
+                        <td class="time-slot">14:15 - 14:30</td>
+                        <td class="activity">Pitch Document and Pitching</td>
+                        <td class="speaker">Dr. Said Al Rawahi</td>
+                    </tr>
+                    <tr>
+                        <td class="time-slot">14:30 - 15:45</td>
+                        <td class="activity">
+                            <div class="activity">🛠️ Hands on Practice: "Lean Canvas for Healthcare"</div>
+                            <div class="activity-details">
+                                • Fill out a 1-page business model (value prop, stakeholders, revenue, risks)<br>
+                                • Tool: Miro/Google Slides template<br>
+                                • Identify: Key stakeholders needed, First 3 steps to test the idea, Potential barriers (regulation, cost, adoption)<br>
+                                • Teams present prototypes (3 mins each)<br>
+                                • Peer feedback using "I like, I wish, What if" method<br>
+                                • Teams refine & present solutions Shark Tank-style<br>
+                                • Judges (internal/external) give live feedback
+                            </div>
+                        </td>
+                        <td class="speaker">Innovation Team</td>
+                    </tr>
+                    <tr>
+                        <td class="time-slot">15:45 - 16:00</td>
+                        <td class="activity">Closing Remarks</td>
+                        <td class="speaker">-</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="location-section">
+        <div class="container">
+            <h2 class="section-title">Workshop Location</h2>
+            <div class="location-content">
+                <div class="location-info">
+                    <h3>Venue Details</h3>
+                    <div class="location-details">
+                        <p><strong>📍 Location:</strong> <a href="https://maps.app.goo.gl/BdTgGYwDRyUNurRL9" target="_blank" style="color: #667eea; text-decoration: none; font-weight: bold; font-family: 'Times New Roman', Times, serif;">Lecture Hall of Sultan Qaboos Grand Mosque</a></p>
+                        <p><strong>📅 Date:</strong> October 19-20, 2025</p>
+                        <p><strong>⏰ Time:</strong> 08:00 AM to 4:00 PM</p>
+                        <p><strong>🏛️ Organizer:</strong> Oman College of Health Sciences</p>
+                        <p><strong>👥 Committee:</strong> Innovation & Intellectual Property Committee</p>
+                    </div>
+                </div>
+                <div class="location-map">
+                    <div style="text-align: center; padding: 2rem;">
+                        <h4 style="color: #667eea; margin-bottom: 1rem;">📍 View Location on Map</h4>
+                        <p style="margin-bottom: 1.5rem; color: #666;">Sultan Qaboos Grand Mosque<br>Lecture Hall</p>
+                        <a href="https://maps.app.goo.gl/BdTgGYwDRyUNurRL9" target="_blank" 
+                           style="display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+                                  color: white; padding: 12px 24px; border-radius: 25px; text-decoration: none; 
+                                  font-weight: bold; transition: all 0.3s ease; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+                            🗺️ Open in Google Maps
+                        </a>
+                        <p style="margin-top: 1rem; font-size: 0.9rem; color: #888; font-family: 'Times New Roman', Times, serif;">Click to get directions and view exact location</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="register" class="cta-section">
+        <div class="container">
+            <h2>Ready to Innovate?</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem; font-family: 'Times New Roman', Times, serif;">Join us for this transformative workshop on healthcare innovation and intellectual property.</p>
+            <a href="#" class="cta-button">Register Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Oman College of Health Sciences. All rights reserved.</p>
+            <p>Innovation & Intellectual Property Committee</p>
+        </div>
+    </footer>
+
+    <script>
+        // Countdown Timer
+        function updateCountdown() {
+            // Workshop start date: October 19, 2025, 8:00 AM (Oman Time)
+            const workshopDate = new Date('2025-10-19T08:00:00+04:00').getTime();
+            const now = new Date().getTime();
+            const distance = workshopDate - now;
+
+            if (distance > 0) {
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById('days').textContent = days.toString().padStart(2, '0');
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            } else {
+                // Workshop has started
+                document.getElementById('countdown').innerHTML = '<div style="font-size: 2rem; text-align: center; font-family: \'Times New Roman\', Times, serif;">Workshop is Live! 🎉</div>';
+            }
+        }
+
+        // Update countdown every second
+        setInterval(updateCountdown, 1000);
+        
+        // Initial call
+        updateCountdown();
+
+        // Scroll animations
+        function handleScrollAnimations() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // Initial check
+        handleScrollAnimations();
+        
+        // Listen for scroll events
+        window.addEventListener('scroll', handleScrollAnimations);
+
+        // Mobile menu toggle (basic functionality)
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            });
+        }
+    </script>
+</body>
+</html>
